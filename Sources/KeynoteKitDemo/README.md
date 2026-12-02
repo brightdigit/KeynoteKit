@@ -39,9 +39,7 @@ never named: a stack child fills the cross axis by default.
 
 ## Status
 
-**Scaffold.** Four intro slides for the "Result Builder Insanity" stream
-(Dec 2, 2026) open the deck, followed by the KeynoteKit title, styles, and
-image slides that prove the write path. The finished deck is a
+**Scaffold.** One title slide proves the write path. The finished deck is a
 15–20 slide tutorial highlighting:
 
 - slide transitions and object builds

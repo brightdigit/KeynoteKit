@@ -54,13 +54,6 @@ public struct DemoDeck: Presentation {
   /// is missing — so entries stay unconditional and each slide owns the
   /// question of whether it can be built.
   public var body: some SlideContent {
-    // "Result Builder Insanity" stream intro (Wed Dec 2, 2026)
-    StreamTitleSlide()
-    ResultBuilderSlide()
-    RealBuildersSlide()
-    ExactMathSlide()
-
-    // KeynoteKit showcase
     TitleSlide()
     StylesSlide()
     ImageSlide()
