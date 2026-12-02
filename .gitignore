@@ -70,3 +70,6 @@ fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
 .swiftpm/
+
+# KeynoteKitDemoTool default output
+/keynotekit-demo/

@@ -112,9 +112,11 @@ struct StylesSlide: SlideContent {
 }
 ```
 
-Write the showcase deck with
-`swift run KeynoteKitDemoTool <output-directory>`. Open only a *copy* of the
-result in Keynote: Keynote autosaves in place.
+Write the showcase deck with `swift run KeynoteKitDemoTool`, or ⌘R on the
+`KeynoteKitDemoTool` scheme in Xcode. It writes `keynotekit-demo/demo.key` at
+the package root (or into a directory you pass), prints that path, and opens a
+*copy* in Keynote, because Keynote autosaves in place. Pass `--no-open` to skip
+opening.
 
 **Status:** research is done, and the Swift package is in progress on the
 integration branch **`v0.1.x`**. The container stack (Snappy, `IWAFraming`,
