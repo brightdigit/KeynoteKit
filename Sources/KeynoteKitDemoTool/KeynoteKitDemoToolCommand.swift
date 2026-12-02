@@ -32,8 +32,16 @@ import IWAFraming
 import KeynoteKit
 import KeynoteKitDemo
 
-/// Writes the #56 showcase deck:
-/// `swift run KeynoteKitDemoTool [output-directory]` (default `keynotekit-demo`).
+#if canImport(AppKit)
+  import AppKit
+#endif
+
+/// Writes the #56 showcase deck and opens a copy of it in Keynote:
+/// `swift run KeynoteKitDemoTool [output-directory] [--no-open]`.
+///
+/// The output directory defaults to `keynotekit-demo/` at the package root,
+/// found from this file's path, so `swift run` and Xcode's Run (which
+/// starts in DerivedData) write to the same place.
 ///
 /// Authored through the public DSL (`DemoDeck`, a `Presentation`) from the
 /// bundled template, then structurally self-checked: every record must
@@ -41,42 +49,62 @@ import KeynoteKitDemo
 /// imply Keynote will open or render the file — that remains a human gate
 /// (`docs/RELEASING.md`).
 ///
+/// Keynote autosaves in place, so the tool never opens the pristine write:
+/// it copies the deck to a temporary directory and opens the copy. Both
+/// paths are always printed. `--no-open` skips the copy and the open.
+///
 /// The entry point lives here rather than in the library: output path,
-/// verification, and the human-render reminder are this tool's policy, not
-/// something `Presentation` should decide for every consumer.
+/// verification, and opening Keynote are this tool's policy, not something
+/// `Presentation` should decide for every consumer.
 @main
 internal enum KeynoteKitDemoToolCommand {
-  /// Writes `demo.key`, self-checks, and prints next steps.
+  /// Writes `demo.key`, self-checks, prints its path, and opens a copy.
   internal static func main() throws {
-    let directory = outputDirectory()
+    let options = DemoToolOptions(arguments: Array(CommandLine.arguments.dropFirst()))
     try FileManager.default.createDirectory(
-      at: directory,
+      at: options.directory,
       withIntermediateDirectories: true
     )
-    let url = directory.appending(path: "demo.key")
+    let url = options.directory.appending(path: "demo.key")
     let presentation = DemoDeck()
     try presentation.write(to: url)
     try verify(url: url, buildCount: presentation.buildCount)
     print("wrote \(url.path)")
-    print(
-      """
+    print("Structural self-check passed (#56). The tutorial body is still to be authored.")
 
-      Scaffold (#56) — structural self-check passed.
-      Open a *copy* in Keynote 15.3 for the human render pass
-      (Keynote autosaves in place; never open a pristine write directly).
-      The tutorial body (15–20 slides) is still to be authored.
-      """
-    )
+    guard options.open else {
+      print("Skipped opening (--no-open). Open a *copy*: Keynote autosaves in place.")
+      return
+    }
+    let copy = try reviewCopy(of: url)
+    print("copy  \(copy.path)")
+    openInKeynote(copy)
   }
 
-  /// The first command-line argument, or `keynotekit-demo` in the current
-  /// directory.
-  private static func outputDirectory() -> URL {
-    let arguments = CommandLine.arguments
-    guard arguments.count > 1 else {
-      return URL(filePath: "keynotekit-demo", directoryHint: .isDirectory)
-    }
-    return URL(filePath: arguments[1], directoryHint: .isDirectory)
+  /// Copies `url` to a fresh timestamped file in the temporary directory, so
+  /// Keynote's autosave can never touch the pristine write.
+  private static func reviewCopy(of url: URL) throws -> URL {
+    let directory = FileManager.default.temporaryDirectory
+      .appending(path: "KeynoteKitDemoTool", directoryHint: .isDirectory)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    let stamp = Int(Date().timeIntervalSince1970)
+    let copy = directory.appending(path: "demo-\(stamp).key")
+    try FileManager.default.copyItem(at: url, to: copy)
+    return copy
+  }
+
+  /// Opens `url` in its default app. Uses `NSWorkspace`, never `Process`,
+  /// so the target still compiles on platforms without either.
+  private static func openInKeynote(_ url: URL) {
+    #if canImport(AppKit)
+      if NSWorkspace.shared.open(url) {
+        print("opened the copy in Keynote")
+      } else {
+        print("Couldn't open the copy; open it by hand: \(url.path)")
+      }
+    #else
+      print("Opening Keynote needs macOS; open the copy by hand.")
+    #endif
   }
 
   /// Reopens a written deck and applies the structural gates: every record

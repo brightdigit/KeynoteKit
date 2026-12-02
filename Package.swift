@@ -130,8 +130,9 @@ let package = Package(
       resources: [.copy("Resources/sample.jpg")]
     ),
 
-    // `swift run KeynoteKitDemoTool [dir]` writes `demo.key` from
-    // `DemoDeck` (a `Presentation`) and structurally self-checks before exit.
+    // `swift run KeynoteKitDemoTool [dir] [--no-open]` writes `demo.key` from
+    // `DemoDeck` (a `Presentation`), structurally self-checks, prints its
+    // path, and opens a copy in Keynote.
     .executableTarget(
       name: "KeynoteKitDemoTool",
       dependencies: [

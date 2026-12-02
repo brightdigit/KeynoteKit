@@ -10,12 +10,19 @@ need `KeynoteKit`.
 | Product | Kind | Role |
 |---|---|---|
 | `KeynoteKitDemo` | library | Public `DemoDeck`, a `Presentation` |
-| `KeynoteKitDemoTool` | executable | Writes `demo.key` and structurally self-checks |
+| `KeynoteKitDemoTool` | executable | Writes `demo.key`, structurally self-checks, and opens a copy in Keynote |
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer
-xcrun swift run KeynoteKitDemoTool ~/Desktop/keynotekit-demo
+xcrun swift run KeynoteKitDemoTool              # → <package>/keynotekit-demo/demo.key
+xcrun swift run KeynoteKitDemoTool ~/Desktop/keynotekit-demo --no-open
 ```
+
+From Xcode, run the `KeynoteKitDemoTool` scheme (⌘R): the default output is
+found from the source path, so it lands in the same package folder rather
+than in DerivedData. The tool always prints the deck's path, then copies it to
+a temporary directory and opens the copy (Keynote autosaves in place, so the
+pristine write is never opened). `--no-open` skips the copy and the open.
 
 ## Layout
 

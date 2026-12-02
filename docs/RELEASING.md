@@ -42,8 +42,12 @@ always structurally self-checks what is authored.
 
 ```bash
 export DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer
-xcrun swift run KeynoteKitDemoTool ~/Desktop/keynotekit-demo
+xcrun swift run KeynoteKitDemoTool ~/Desktop/keynotekit-demo --no-open
 ```
+
+Without `--no-open` the tool also copies the deck to a temporary directory
+and opens that copy; it prints both paths. Step 2 below does the same by hand
+with a copy you name.
 
 The write path self-checks as it goes: every record must decode, and the
 UUID-map invariants must hold. A structural pass here means the file is
