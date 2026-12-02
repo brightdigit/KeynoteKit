@@ -49,4 +49,9 @@ internal enum DemoStyle {
 
   /// Point size for body copy.
   internal static let bodySize = 28.0
+
+  /// Font family for code: type names, builder methods, DSL snippets.
+  ///
+  /// Menlo is the monospace family render-verified in Keynote 15.3 (#64).
+  internal static let codeFont = "Menlo"
 }

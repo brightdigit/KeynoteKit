@@ -77,12 +77,14 @@ Sources/KeynoteKitDemo/
   Slides/TitleSlide.swift
   Slides/StylesSlide.swift
   Slides/ImageSlide.swift
+  Slides/...
   Support/DemoStyle.swift
 ```
 
 ```swift
 public struct DemoDeck: Presentation {
   public var body: some SlideContent {
+    // ...
     TitleSlide()
     StylesSlide()
     ImageSlide()
